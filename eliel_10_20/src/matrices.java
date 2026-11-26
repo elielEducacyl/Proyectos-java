@@ -2,12 +2,16 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class matrices {
+
     public static void main (String[] args) {
         Scanner scan = new Scanner(System.in);
         Random randomizer = new Random();
 
         System.out.println("Ingrese el numero n: ");
         int n = scan.nextInt();
+
+        System.out.println("Ingrese el numero m: ");
+        int m = scan.nextInt();
 
         int[][] matriz = new int[n][n];
 
@@ -33,11 +37,17 @@ public class matrices {
         //permutacion(matriz, n, scan);
         System.out.println("==================QUINTO================");
         transposicion(matriz, n);
-        transNC(scan, randomizer);
+        transposicion(matriz, n, m);
+        //transNC(scan, randomizer);
         System.out.println("==================SEXTO=================");
         transpDos(matriz, n);
     }
 
+    /**
+     * Transposicion en la misma matriz (solo matrices cuadradas)
+     * @param matriz matriz a transponer
+     * @param n dimenciones de la matriz
+     */
     private static void transpDos(int[][] matriz, int n) {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
@@ -49,6 +59,11 @@ public class matrices {
         imprimir(matriz);
     }
 
+    /**
+     * Transpone una matriz cuadrada
+     * @param matriz la matriz a transponer
+     * @param n el tamaño de la matriz (siendo esta cuadrada
+     */
     private static void transposicion(int[][] matriz, int n) {
         int[][] transposicion = new int[n][n];
 
@@ -58,6 +73,17 @@ public class matrices {
             }
         }
 
+        imprimir(transposicion);
+    }
+
+    private static void transposicion(int[][] matriz, int n, int m) {
+        int[][]  transposicion = new int[m][n];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                transposicion[j][i] = matriz[i][j];
+            }
+        }
         imprimir(transposicion);
     }
 
@@ -79,7 +105,6 @@ public class matrices {
         imprimir(matriz);
         System.out.println();
 
-        //TODO terminar esta mierdaaaa
         int[][]  transposicion = new int[m][n];
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
@@ -214,6 +239,16 @@ public class matrices {
         temp = matriz[col1];
         matriz[col1] = matriz[col2];
         matriz[col2] = temp;
+    }
+    public static void ajedrez () {
+        char[][] tablero = {{'T', 'A', 'C', 'Q', 'R', 'C', 'Q', 'A', 'T'},
+                            {'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'},
+                            {'-', '-', '-', '-', '-', '-', '-', '-', '-'},
+                            {'-', '-', '-', '-', '-', '-', '-', '-', '-'},
+                            {'-', '-', '-', '-', '-', '-', '-', '-', '-'},
+                            {'-', '-', '-', '-', '-', '-', '-', '-', '-'},
+                            {'p', 'p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'},
+                            {'t', 'a', 'c', 'q', 'r', 'c', 'q', 'a', 't'}};
     }
 
 }

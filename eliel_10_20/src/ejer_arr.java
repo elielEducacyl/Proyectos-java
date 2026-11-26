@@ -6,8 +6,8 @@ public class ejer_arr {
        Scanner in = new Scanner(System.in);
 
        //comparacion(in);
-       // esDNI(in);
-       invYNormalizar(in);
+       esDNI(in);
+       //invYNormalizar(in);
 
        in.close();
     }
@@ -34,7 +34,13 @@ public class ejer_arr {
     }
 
     private static void esDNI(Scanner in) {
-        
+        System.out.println("Ingrese el DNI");
+        String dni = in.nextLine();
+
+        if (dni.matches("^\\d{8}-[A-Z]"))
+            System.out.println("El DNI es correcto");
+        else
+            System.out.println("El DNI no es correcto");
     }
 
     /*
