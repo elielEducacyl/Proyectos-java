@@ -1,5 +1,14 @@
 package POO;
 
+/* metodos getter y setter
+   comprobar en el set encendio
+   comprobar que la bateria sea meyor que -1
+   hacer 1 metodos publicos: usar (min) y cargar (new bat)
+   usar solo se puede usar si el movil esta encendido y hay bateria
+   cargar va a sumar lo que le pasemos con lo que tenemos (max 99)
+   crear un metodo que sea mostrar estado
+*/
+
 public class Movil {
 
     // str modelo, str marca, int bat, bool encendido
@@ -9,15 +18,6 @@ public class Movil {
     private boolean encendido;
 
     private int uso = 0;
-
-    /* metodos getter y setter
-       comprobar en el set encendio
-       comprobar que la bateria sea meyor que 0
-       hacer 2 metodos publicos: usar (min) y cargar (new bat)
-       usar solo se puede usar si el movil esta encendido y hay bateria
-       cargar va a sumar lo que le pasemos con lo que tenemos (max 100)
-       crear un metodo que sea mostrar estado
-    */
 
     /**
      * Builder, makes a new phone
@@ -43,7 +43,11 @@ public class Movil {
     public void setEncendido() {
         if (this.bateria > 0 )
             encendido = true;
+        else
+            encendido = false;
+        System.out.println("No hay bateria");
     }
+
     public String getModelo () {
         return this.modelo;
     }
