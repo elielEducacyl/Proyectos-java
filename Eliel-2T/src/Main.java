@@ -1,44 +1,38 @@
+import AcOrdenadores.Aula;
+import AcOrdenadores.Ordenador;
 import POO.*;
 
 public class Main {
 
     public static void main(String[] args) {
-//        Ordenador pc1 = new Ordenador(
-//                "Linux", 16, "SA1");
-//        Ordenador pc2 = new Ordenador(
-//                "Windows", 32, "SA2"
-//        );
-//
-//        Movil movil1 = new Movil("Note 15", "Xiaomi");
-//        Movil m2 = movil1;
-//
-//        movil1.estado();
-//        System.out.println("============================");
-//        movil1.usar(20);
-//        System.out.println("============================");
-//        movil1.cargar(50);
-//        movil1.estado();
-//        System.out.println("============================");
-//        movil1.usar(10);
-//        movil1.cargar(80);
-//        movil1.usar(120);
-//        System.out.println("============================");
-//        m2.cargar(50);
-//        System.out.println("============================");
-//        m2.estado();
-//        m2 = null;
-//        System.out.println("============================");
-//        movil1.estado();
-//
-//        System.out.println("============================");
-//        nuevu(movil1);
-//        movil1.estado();
 
-        Relog r1 = new Relog(45, 25, 13);
-        System.out.println(r1.getHora());
-        System.out.println(r1.mostrarHora12(r1));
-        System.out.println(r1.mostrarHora24(r1));
-       }
+        Ordenador pc1 = new Ordenador(
+                "23", "AMD R7", 16, "Graficos integrados",
+                true, "500G sdd", "1TB hdd");
+
+        pc1.mostrar();
+
+        Ordenador[][] ordAula = new Ordenador[5][5];
+
+        for (int i = 0; i < ordAula.length; i++) {
+            for (int j = 0; j < ordAula[i].length; j++) {
+                ordAula[i][j] = new Ordenador(pc1);
+            }
+        }
+        Aula aula1 = new Aula(
+                ordAula, "12A", "12A", "DAW1", "DAW2");
+        aula1.mostrarAula();
+
+        Ordenador pc2 = new Ordenador(
+                "15", "Ryzen 9", 32, "3080TI",
+                true, "1TB n.2", "3TB SDD");
+
+        aula1.mostrarOrdenadores();
+        aula1.setAula(pc2, 0, 0);
+        aula1.mostrarAula();
+        aula1.mostrarOrdenadores();
+
+    }
 
     public static void nuevu(Movil movil) {
         movil.estado();

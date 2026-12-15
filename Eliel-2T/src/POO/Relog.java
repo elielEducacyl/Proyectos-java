@@ -38,10 +38,13 @@ public class Relog {
     // verifica que el tiempo ingresado sea correcto y
     // convierte el formato a 12H
     public Relog(int segundos, int minutos, int hora, String horario) {
-        if (hora > 0 && hora < 13)
+        if (hora > 0 && hora < 25)
             this.hora = hora;
-        else
+        else {
             this.hora = 1;
+            this.horario = "PM";
+        }
+
         if (minutos > 0 && minutos < 60)
             this.minutos = minutos;
         else
@@ -103,7 +106,8 @@ public class Relog {
     public String mostrarHora12(Relog relog) {
         Relog temp = new Relog(relog);
         if (temp.esMilitar && temp.hora > 12) {
-            return (temp.hora-=12)+":"+temp.minutos+":"+temp.segundos+" "+temp.horario;
+            int horaFinal = temp.hora-12;
+            return horaFinal+":"+temp.minutos+":"+temp.segundos+" "+temp.horario;
         }
         return temp.hora+":"+temp.minutos+":"+temp.segundos+" "+temp.horario;
     }
@@ -112,7 +116,10 @@ public class Relog {
     public String mostrarHora24(Relog relog) {
         Relog temp = new Relog(relog);
         if  (!temp.esMilitar && temp.horario.equals("PM")) {
-            return (temp.hora+=12)+":"+temp.minutos+":"+temp.segundos;
+            int horaFinal = hora += 12;
+            if (horaFinal > 24)
+                horaFinal -=24;
+            return horaFinal+":"+temp.minutos+":"+temp.segundos;
         }
         return temp.hora+":"+temp.minutos+":"+temp.segundos;
     }
