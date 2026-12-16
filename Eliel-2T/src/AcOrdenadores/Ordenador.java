@@ -1,11 +1,10 @@
 package AcOrdenadores;
 
-import org.w3c.dom.ls.LSOutput;
-
 import java.util.Arrays;
 
 public class Ordenador {
 
+    // Atributos
     private String ID;
     private String cpu;
     private int ram;
@@ -14,7 +13,9 @@ public class Ordenador {
     private String[] disk;
 
     // Constructor general
-    public Ordenador(String ID, String cpu, int ram, String gpu, boolean activo, String... disk) {
+    public Ordenador(
+            String ID, String cpu, int ram, String gpu,
+            boolean activo, String... disk) {
         this.ID = ID;
         this.cpu = cpu;
         this.ram = ram;
@@ -33,6 +34,7 @@ public class Ordenador {
         this.disk = ordenador.disk;
     }
 
+    //Getters y Setters
     public String[] getDisk() {
         return disk;
     }

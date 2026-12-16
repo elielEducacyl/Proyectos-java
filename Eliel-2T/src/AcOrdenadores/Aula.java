@@ -2,29 +2,55 @@ package AcOrdenadores;
 
 public class Aula {
     // TODO cada ordenador debe ser individualmente modificable
+    // Tengo que encontrar la forma de poder modificar
+    // individualmente cada elemento de la matriz ordenadores
 
-    private Ordenador[][] aula;
+    // NOTE: Atributos de clase
+    private Ordenador[][] ordenadores;
     private String nombre;
     private String ID;
     private String[] cursos;
 
-    public Aula(Ordenador[][] aula, String nombre, String ID, String... cursos) {
-        this.aula = aula;
+    // Constructor
+    public Aula(Ordenador[][] ordenadores, String nombre,
+                String ID, String... cursos) {
+        if (ordenadores == null)
+            throw  new IllegalArgumentException("Ordenadores no puede ser nulo");
+        this.ordenadores = ordenadores;
         this.nombre = nombre;
         this.ID = ID;
         this.cursos = cursos;
     }
 
-    public Ordenador[][] getAula() {
-        return aula;
+    // Segundo constructor en el cual le pasamos el tamaño de la matriz
+    public Aula(Ordenador ordenadores, int fila, int columna,
+                String nombre, String ID, String... cursos) {
+        // comprovamos que exista en primer lugar
+        if (fila < 0 || columna < 0)
+            throw  new IllegalArgumentException("Fila o columna no puede ser negativa");
+        // Creamos la matriz
+        this.ordenadores = new Ordenador[fila][columna];
+        // La llenamos con copias
+        for (int i = 0; i < this.ordenadores.length; i++) {
+            for (int j = 0; j < this.ordenadores[i].length; j++) {
+                this.ordenadores[i][j] = new Ordenador(ordenadores);
+            }
+        }
+        this.nombre = nombre;
+        this.ID = ID;
+        this.cursos = cursos;
     }
 
-    public void setAula(Ordenador[][] aula) {
-        this.aula = aula;
+    public Ordenador[][] getOrdenadores() {
+        return ordenadores;
     }
 
-    public void setAula(Ordenador aula, int f, int c) {
-        this.aula[f][c] = aula;
+    public void setOrdenadores(Ordenador[][] ordenadores) {
+        this.ordenadores = ordenadores;
+    }
+
+    public void setOrdenador(Ordenador ordenador, int f, int c) {
+        this.ordenadores[f][c] = ordenadores;
     }
 
     public String getNombre() {
@@ -51,13 +77,17 @@ public class Aula {
         this.cursos = cursos;
     }
 
+    // Metodos de clase
 
+    /**
+     * Muestra la matriz de forma estetica
+     */
     public void mostrarAula () {
-        for (int i = 0; i < this.aula.length; i++) {
+        for (int i = 0; i < this.ordenadores.length; i++) {
             System.out.print("[");
-            for (int j = 0; j < this.aula[i].length; j++) {
-                if (this.aula[i][j] != null)
-                    System.out.printf(" %3s ", this.aula[i][j].getID());
+            for (int j = 0; j < this.ordenadores[i].length; j++) {
+                if (this.ordenadores[i][j] != null)
+                    System.out.printf(" %3s ", this.ordenadores[i][j].getID());
                 else
                     System.out.print(" nul ");
             }
@@ -65,14 +95,16 @@ public class Aula {
         }
     }
 
+    /**
+     * Muestra cada uno de los ordenadores
+     */
     public void mostrarOrdenadores () {
-        for (int i = 0; i < this.aula.length; i++) {
-            for (Ordenador ord : this.aula[0]) {
+        for (int i = 0; i < this.ordenadores.length; i++) {
+            for (Ordenador ord : this.ordenadores[0]) {
                 ord.mostrar();
                 System.out.println("=======");
             }
         }
-
     }
 
 }
