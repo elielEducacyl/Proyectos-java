@@ -32,6 +32,8 @@ public class Main {
         aula1.mostrarAula();
         aula1.mostrarOrdenadores();
 
+
+
     }
 
     public static void nuevu(Movil movil) {
