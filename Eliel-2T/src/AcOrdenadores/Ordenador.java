@@ -1,7 +1,5 @@
 package AcOrdenadores;
 
-import org.w3c.dom.ls.LSOutput;
-
 import java.util.Arrays;
 
 public class Ordenador {
@@ -30,7 +28,7 @@ public class Ordenador {
         this.ram = ordenador.ram;
         this.gpu = ordenador.gpu;
         this.activo = ordenador.activo;
-        this.disk = ordenador.disk;
+        this.disk =  Arrays.copyOf(ordenador.disk, ordenador.disk.length);
     }
 
     public String[] getDisk() {
