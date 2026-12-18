@@ -36,12 +36,18 @@ public class Main {
 //
 //        aula1.mostrarOrdenadores(3, 5);
 
-        Vehiculo vehiculo1 = new Vehiculo("Toyota corolla", "2343-BCD");
-        Coche coche1 = new Coche("Honca civic", "3454-RAW", 3);
-        Coche coche2 = new Coche("Honca civic", "3454-RAW", 3);
+        Vehiculo vehiculo1 = new Vehiculo("Toyota corolla", "2343-BCD", TipoCombustible.DIESEL);
+        Coche coche1 = new Coche("Honca civic", "3454-RAW", TipoCombustible.DIESEL, 3);
+        Coche coche2 = new Coche("Honca civic", "3454-RAW", TipoCombustible.DIESEL, 3);
 
         System.out.println(coche1.toString());
         System.out.println(coche2.equals(coche1));
+
+        for (TipoCombustible tipoCombustible : TipoCombustible.values()) {
+            System.out.println(tipoCombustible.toString());
+        }
+
+        System.out.println(vehiculo1.getClass().getSimpleName());
 
     }
 

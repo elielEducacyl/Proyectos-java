@@ -4,10 +4,21 @@ public class Vehiculo {
 
     private String marca;
     protected String matricula;
+    private TipoCombustible combustible;
 
-    public Vehiculo(String marca, String matricula) {
+    public Vehiculo(String marca, String matricula,
+                    TipoCombustible combustible) {
         this.marca = marca;
         this.matricula = matricula;
+        this.combustible = combustible;
+    }
+
+    public TipoCombustible getCombustible() {
+        return combustible;
+    }
+
+    public void setCombustible(TipoCombustible combustible) {
+        this.combustible = combustible;
     }
 
     public String getMarca() {
@@ -30,4 +41,8 @@ public class Vehiculo {
         System.out.println("El vehiculo "+this.marca+" a arrancado");
     }
 
+    @Override
+    public String toString() {
+        return super.toString();
+    }
 }

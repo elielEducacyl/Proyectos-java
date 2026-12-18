@@ -4,8 +4,8 @@ public class Coche extends Vehiculo {
 
     public int numPuertas;
 
-    public Coche(String marca, String matricula, int numPuertas) {
-        super(marca, matricula);
+    public Coche(String marca, String matricula, TipoCombustible combustible, int numPuertas) {
+        super(marca, matricula, combustible);
         this.numPuertas = numPuertas;
     }
 
@@ -19,13 +19,15 @@ public class Coche extends Vehiculo {
 
     @Override
     public void arrancar() {
-        System.out.println("El coche " + this.getMarca() + " A arrancado");
+        System.out.println("El coche " + this.getMarca() +
+                " con la matricula "+this.getMatricula()+" A arrancado");
     }
 
     @Override
     public String toString() {
-        return "El coche" + this.getMarca() + " con la matricula "
-                + this.getMatricula() + " y las puertas " + this.numPuertas;
+        return "El coche " + this.getMarca() + " con la matricula "
+                + this.getMatricula() + " y las puertas " + this.numPuertas
+                + " Con el tipo de combustible " + getCombustible();
     }
 
     @Override
