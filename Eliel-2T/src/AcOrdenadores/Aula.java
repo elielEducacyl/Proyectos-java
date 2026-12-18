@@ -30,6 +30,9 @@ public class Aula {
         if (fila < 0 || columna < 0)
             throw new IllegalArgumentException(
                     "Fila o columna no puede ser negativa");
+        if (ordenadores == null)
+            throw new IllegalArgumentException(
+                    "Ordenadores no puede ser nulo");
 
         // Creamos la matriz
         this.ordenadores = new Ordenador[fila][columna];
@@ -49,20 +52,32 @@ public class Aula {
     }
 
     public Ordenador getOrdenador(int fila, int columna) {
-        if (fila > ordenadores.length ||
-                columna > ordenadores.length)
-            throw new IllegalArgumentException("Se exedio el tamaño del array");
-        return this.ordenadores[fila][columna];
+        if (fila-1 > ordenadores.length ||
+                columna-1 > ordenadores.length)
+            throw new IllegalArgumentException(
+                    "Se exedio el tamaño del array");
+        else if (ordenadores[fila-1][columna-1] == null)
+            return this.ordenadores[fila-1][columna-1];
+        else
+            return null;
     }
 
     public void setOrdenadores(Ordenador[][] ordenadores) {
-        this.ordenadores = ordenadores;
+        if (ordenadores == null)
+            throw new IllegalArgumentException(
+                    "Ordenadores no puede ser nulo");
+        else
+            this.ordenadores = ordenadores;
     }
 
     public void setOrdenador(Ordenador ordenador, int fila, int columna) {
         if (fila > ordenadores.length ||
                 columna > ordenadores.length)
-            throw new IllegalArgumentException("Se exedio el tamaño del array");
+            throw new IllegalArgumentException(
+                    "Se exedio el tamaño del array");
+        else if (ordenador == null)
+            System.out.println("No se esta pasando ningun ordenador");
+
         this.ordenadores[fila][columna] = ordenador;
     }
 
@@ -123,11 +138,14 @@ public class Aula {
     }
 
     public void mostrarOrdenadores(int fila, int columna) {
-        if (fila-1 > ordenadores.length ||
-                columna-1 > ordenadores.length)
+        if (fila - 1 > ordenadores.length ||
+                columna - 1 > ordenadores.length)
             throw new IllegalArgumentException(
                     "Se exedio el tamaño del array");
-        ordenadores[fila-1][columna-1].mostrar();
+        else if (ordenadores[fila - 1][columna - 1] != null)
+            ordenadores[fila - 1][columna - 1].mostrar();
+        else
+            System.out.print(" nul ");
     }
 
 }
