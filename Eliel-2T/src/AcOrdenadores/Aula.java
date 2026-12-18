@@ -15,7 +15,8 @@ public class Aula {
     public Aula(Ordenador[][] ordenadores, String nombre,
                 String ID, String... cursos) {
         if (ordenadores == null)
-            throw  new IllegalArgumentException("Ordenadores no puede ser nulo");
+            throw new IllegalArgumentException(
+                    "Ordenadores no puede ser nulo");
         this.ordenadores = ordenadores;
         this.nombre = nombre;
         this.ID = ID;
@@ -27,7 +28,9 @@ public class Aula {
                 String nombre, String ID, String... cursos) {
         // comprovamos que exista en primer lugar
         if (fila < 0 || columna < 0)
-            throw  new IllegalArgumentException("Fila o columna no puede ser negativa");
+            throw new IllegalArgumentException(
+                    "Fila o columna no puede ser negativa");
+
         // Creamos la matriz
         this.ordenadores = new Ordenador[fila][columna];
         // La llenamos con copias
@@ -45,12 +48,22 @@ public class Aula {
         return ordenadores;
     }
 
+    public Ordenador getOrdenador(int fila, int columna) {
+        if (fila > ordenadores.length ||
+                columna > ordenadores.length)
+            throw new IllegalArgumentException("Se exedio el tamaño del array");
+        return this.ordenadores[fila][columna];
+    }
+
     public void setOrdenadores(Ordenador[][] ordenadores) {
         this.ordenadores = ordenadores;
     }
 
-    public void setOrdenador(Ordenador ordenador, int f, int c) {
-        this.ordenadores[f][c] = ordenadores;
+    public void setOrdenador(Ordenador ordenador, int fila, int columna) {
+        if (fila > ordenadores.length ||
+                columna > ordenadores.length)
+            throw new IllegalArgumentException("Se exedio el tamaño del array");
+        this.ordenadores[fila][columna] = ordenador;
     }
 
     public String getNombre() {
@@ -82,29 +95,39 @@ public class Aula {
     /**
      * Muestra la matriz de forma estetica
      */
-    public void mostrarAula () {
+    public void mostrarAula() {
         for (int i = 0; i < this.ordenadores.length; i++) {
-            System.out.print("[");
+            System.out.print("{");
+
             for (int j = 0; j < this.ordenadores[i].length; j++) {
                 if (this.ordenadores[i][j] != null)
-                    System.out.printf(" %3s ", this.ordenadores[i][j].getID());
+                    System.out.printf(" [%3s] ", this.ordenadores[i][j].getID());
                 else
                     System.out.print(" nul ");
             }
-            System.out.println("]");
+
+            System.out.println("}");
         }
     }
 
     /**
      * Muestra cada uno de los ordenadores
      */
-    public void mostrarOrdenadores () {
+    public void mostrarOrdenadores() {
         for (int i = 0; i < this.ordenadores.length; i++) {
             for (Ordenador ord : this.ordenadores[0]) {
                 ord.mostrar();
                 System.out.println("=======");
             }
         }
+    }
+
+    public void mostrarOrdenadores(int fila, int columna) {
+        if (fila-1 > ordenadores.length ||
+                columna-1 > ordenadores.length)
+            throw new IllegalArgumentException(
+                    "Se exedio el tamaño del array");
+        ordenadores[fila-1][columna-1].mostrar();
     }
 
 }
